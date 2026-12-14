@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check Payment Status · ePay UUM (redesign prototype)</title>
+  <meta name="description" content="ePay UUM redesign prototype">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="lookup">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="proto-banner" role="note">Research prototype for a UUM usability study (STTHK3123). No real payment is made and nothing you type leaves this browser.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ePay UUM home">
+        <span class="brand-mark" aria-hidden="true">UUM</span>
+        <span class="brand-text"><strong>ePay UUM</strong><small>Universiti Utara Malaysia Online Payment Portal</small></span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="other-payment.html">Other Payment</a>
+        <a href="check-status.html" aria-current="page">Check Payment Status</a>
+        <a href="index.html#help">Help &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">Check Payment Status</li>
+      </ol>
+    </nav>
+    <div class="status-layout">
+      <section class="card auth-card" aria-labelledby="lookup-title">
+        <div class="auth-head">
+          <span class="auth-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-search"></use></svg></span>
+          <div>
+            <h1 id="lookup-title">Check payment status</h1>
+            <p>See your ePay UUM payment history and the status of each payment.</p>
+          </div>
+        </div>
+        <form id="lookup-form" novalidate>
+          <div id="error-summary" class="error-summary" tabindex="-1" role="alert" hidden></div>
+          <div class="fields one-col">
+          <div class="field full">
+            <label for="lk-email"><span class="label-text">Email address</span><span class="req">Required</span></label>
+            <input id="lk-email" class="input" type="email" autocomplete="email" spellcheck="false" data-bind="lookup.email" data-rules="required email" data-msg-required="Enter the email address used for the payment." placeholder="name@example.com" aria-describedby="lk-email-hint">
+            <p class="hint" id="lk-email-hint">The receipt was sent to this email address.</p>
+          </div>
+          <div class="field full">
+            <div class="label-row">
+              <label for="lk-id"><span class="label-text">IC/Passport No.</span><span class="req">Required</span></label>
+              <div class="segmented" role="radiogroup" aria-label="Identity document type">
+                <input type="radio" name="lkIdType" id="lk-idtype-mykad" value="MYKAD" data-bind="lookup.idType" checked><label for="lk-idtype-mykad">MyKad</label>
+                <input type="radio" name="lkIdType" id="lk-idtype-passport" value="PASSPORT" data-bind="lookup.idType"><label for="lk-idtype-passport">Passport</label>
+              </div>
+            </div>
+            <input id="lk-id" class="input" type="text" autocomplete="off" spellcheck="false" data-bind="lookup.id" data-idtype="lkIdType" data-rules="required idno" data-msg-required="Enter the IC or passport number." aria-describedby="lk-id-hint">
+            <p class="hint" id="lk-id-hint"></p>
+          </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>Show my payments</button>
+          <p class="demo-line">Trying the prototype? <button type="button" class="link-btn" id="demo-fill">Use sample details</button></p>
+        </form>
+      </section>
+
+      <aside class="status-aside">
+        <section class="card help-card tone-teal" aria-labelledby="need-title">
+          <h2 id="need-title"><svg class="icon" aria-hidden="true"><use href="#i-idcard"></use></svg>What you need</h2>
+          <ul class="tick-list">
+            <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg><span>The <strong>email address</strong> entered when the payment was made</span></li>
+            <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg><span>The <strong>IC or passport number</strong> entered when the payment was made</span></li>
+          </ul>
+        </section>
+        <section class="card help-card tone-gold" aria-labelledby="legend-title">
+          <h2 id="legend-title"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>What each status means</h2>
+          <ul class="status-legend">
+            <li><span class="status st-success"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>Successful</span><span>The payment has been received.</span></li>
+            <li><span class="status st-pending"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>Pending</span><span>Waiting for bank clearance. Please recheck within 24 hours (working days).</span></li>
+            <li><span class="status st-failed"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"></use></svg>Unsuccessful</span><span>The payment was not completed. Please try again or contact the Bursary.</span></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ePay UUM redesign prototype · Human Factors Experimental Design (STTHK3123)</span>
+      <nav aria-label="Footer">
+        <a href="https://epay.uum.edu.my/doc/epay_term.pdf" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+        <a href="service.html?s=doc&amp;t=Privacy%20Policy">Privacy Policy</a>
+        <a href="index.html?reset=1">Clear entered data</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

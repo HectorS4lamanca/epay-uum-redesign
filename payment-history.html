@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment history · ePay UUM (redesign prototype)</title>
+  <meta name="description" content="ePay UUM redesign prototype">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="history">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="proto-banner" role="note">Research prototype for a UUM usability study (STTHK3123). No real payment is made and nothing you type leaves this browser.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ePay UUM home">
+        <span class="brand-mark" aria-hidden="true">UUM</span>
+        <span class="brand-text"><strong>ePay UUM</strong><small>Universiti Utara Malaysia Online Payment Portal</small></span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="other-payment.html">Other Payment</a>
+        <a href="check-status.html" aria-current="page">Check Payment Status</a>
+        <a href="index.html#help">Help &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="check-status.html">Check Payment Status</a></li>
+        <li aria-current="page">Payment history</li>
+      </ol>
+    </nav>
+    <div class="history-head">
+      <div>
+        <h1 class="page-title">Payment history</h1>
+        <p class="page-sub">Payments for <strong id="who-email"></strong> · ID <strong id="who-id"></strong></p>
+      </div>
+      <button type="button" class="btn btn-secondary" id="sign-out"><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>Sign out</button>
+    </div>
+    <div class="callout callout-info note-strip"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><div><strong>Prototype:</strong> the records below are sample data for demonstration. A payment you submit in this prototype also appears here as Pending.</div></div>
+
+    <div class="stat-grid">
+      <div class="card stat tone-navy"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg></span><div><span class="stat-label">Total paid</span><strong id="stat-total">RM 0.00</strong></div></div>
+      <div class="card stat tone-green"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span><div><span class="stat-label">Successful</span><strong id="stat-success">0</strong></div></div>
+      <div class="card stat tone-gold"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span><div><span class="stat-label">Pending</span><strong id="stat-pending">0</strong></div></div>
+      <div class="card stat tone-red"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></span><div><span class="stat-label">Unsuccessful</span><strong id="stat-failed">0</strong></div></div>
+    </div>
+
+    <section class="card history-card" aria-labelledby="list-title">
+      <div class="history-toolbar">
+        <h2 id="list-title">Your payments</h2>
+        <div class="segmented filter-seg" role="radiogroup" aria-label="Show payments">
+          <input type="radio" name="hfilter" id="hf-all" value="all" checked><label for="hf-all">All</label>
+          <input type="radio" name="hfilter" id="hf-success" value="success"><label for="hf-success">Successful</label>
+          <input type="radio" name="hfilter" id="hf-pending" value="pending"><label for="hf-pending">Pending</label>
+          <input type="radio" name="hfilter" id="hf-failed" value="failed"><label for="hf-failed">Unsuccessful</label>
+        </div>
+        <div class="search-box">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <label class="visually-hidden" for="h-search">Search payments</label>
+          <input id="h-search" class="input" type="search" placeholder="Search reference or category" autocomplete="off">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">ePay reference</th><th scope="col">Payment</th><th scope="col" class="num">Amount</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Details</span></th></tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+      <p class="no-results" id="h-none" hidden>No payments match this filter.</p>
+    </section>
+    <p class="small-print">Status not updated yet? Payments can take up to 24 working hours to clear. For help, contact the Bursary Department: +604-928 3263 · <a href="mailto:terimaan@uum.edu.my">terimaan@uum.edu.my</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ePay UUM redesign prototype · Human Factors Experimental Design (STTHK3123)</span>
+      <nav aria-label="Footer">
+        <a href="https://epay.uum.edu.my/doc/epay_term.pdf" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+        <a href="service.html?s=doc&amp;t=Privacy%20Policy">Privacy Policy</a>
+        <a href="index.html?reset=1">Clear entered data</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

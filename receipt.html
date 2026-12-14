@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment receipt · ePay UUM (redesign prototype)</title>
+  <meta name="description" content="ePay UUM redesign prototype">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="receipt">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="proto-banner" role="note">Research prototype for a UUM usability study (STTHK3123). No real payment is made and nothing you type leaves this browser.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ePay UUM home">
+        <span class="brand-mark" aria-hidden="true">UUM</span>
+        <span class="brand-text"><strong>ePay UUM</strong><small>Universiti Utara Malaysia Online Payment Portal</small></span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="other-payment.html">Other Payment</a>
+        <a href="check-status.html" aria-current="page">Check Payment Status</a>
+        <a href="index.html#help">Help &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page container">
+    <nav aria-label="Breadcrumb" class="no-print">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="payment-history.html">Payment history</a></li>
+        <li aria-current="page">Receipt</li>
+      </ol>
+    </nav>
+    <div class="receipt-actions no-print">
+      <a class="btn btn-secondary" href="payment-history.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back to payment history</a>
+      <button type="button" class="btn btn-primary" id="print-btn"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>Print or save as PDF</button>
+    </div>
+    <article class="card receipt" id="receipt" aria-labelledby="rc-title">
+      <div class="receipt-watermark" aria-hidden="true">SAMPLE</div>
+      <header class="receipt-head">
+        <div class="brand-row"><span class="brand-mark" aria-hidden="true">UUM</span><div><strong>ePay UUM</strong><small>Universiti Utara Malaysia</small></div></div>
+        <div class="receipt-title"><h1 id="rc-title">Payment receipt</h1><span class="status st-success"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>Successful</span></div>
+      </header>
+      <div class="callout callout-warn"><svg class="icon" aria-hidden="true"><use href="#i-warn"></use></svg><div>Sample receipt from a research prototype, made with fictional data. It is not an official UUM receipt.</div></div>
+      <dl class="receipt-grid" id="receipt-grid"></dl>
+      <div class="amount-table" id="receipt-amounts"></div>
+    </article>
+    <div class="card center-card" id="receipt-none" hidden>
+      <div class="big-icon info"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-info"></use></svg></div>
+      <h1>Receipt not available</h1>
+      <p>A receipt is available only for a successful payment. Please go back to your payment history.</p>
+      <div class="center-actions"><a class="btn btn-primary" href="payment-history.html">Back to payment history</a></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ePay UUM redesign prototype · Human Factors Experimental Design (STTHK3123)</span>
+      <nav aria-label="Footer">
+        <a href="https://epay.uum.edu.my/doc/epay_term.pdf" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+        <a href="service.html?s=doc&amp;t=Privacy%20Policy">Privacy Policy</a>
+        <a href="index.html?reset=1">Clear entered data</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

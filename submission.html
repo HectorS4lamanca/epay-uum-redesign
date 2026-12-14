@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Step 4 · Payment submission · ePay UUM (redesign prototype)</title>
+  <meta name="description" content="ePay UUM redesign prototype">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="step4">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="proto-banner" role="note">Research prototype for a UUM usability study (STTHK3123). No real payment is made and nothing you type leaves this browser.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ePay UUM home">
+        <span class="brand-mark" aria-hidden="true">UUM</span>
+        <span class="brand-text"><strong>ePay UUM</strong><small>Universiti Utara Malaysia Online Payment Portal</small></span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="other-payment.html">Other Payment</a>
+        <a href="check-status.html">Check Payment Status</a>
+        <a href="index.html#help">Help &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="other-payment.html">Other Payment</a></li>
+        <li aria-current="page">Step 4 of 4: Payment submission</li>
+      </ol>
+    </nav>
+    <div class="page-head">
+      <h1 class="page-title">Payment form</h1>
+    </div>
+    <ol class="stepper card" aria-label="Payment steps">
+      <li class="step" data-step="1"><span class="step-dot">1</span><span class="step-label">Payment information</span><span class="step-state"></span></li>
+      <li class="step" data-step="2"><span class="step-dot">2</span><span class="step-label">Payer information</span><span class="step-state"></span></li>
+      <li class="step" data-step="3"><span class="step-dot">3</span><span class="step-label">Payment confirmation</span><span class="step-state"></span></li>
+      <li class="step" data-step="4"><span class="step-dot">4</span><span class="step-label">Payment submission</span><span class="step-state"></span></li>
+    </ol>
+    <div class="callout callout-info note-strip">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+      <div><strong>Note:</strong> Please fill in all fields, including optional ones, so your payment can be matched correctly and your receipt shows the right information.</div>
+    </div>
+    <div class="form-layout">
+      <form id="step-form" class="card form-card" novalidate>
+        <div id="error-summary" class="error-summary" tabindex="-1" role="alert" hidden></div>
+        <h2>Payment submission</h2>
+        <p class="lead">Choose how you want to pay, then submit.</p>
+
+        <div class="form-section">
+          <div class="field">
+            <span class="label" id="mode-label"><span class="label-text">Payment mode</span><span class="req">Required</span></span>
+            <div class="choice-cards" id="modes" role="radiogroup" aria-labelledby="mode-label"></div>
+          </div>
+          <div class="amount-table" aria-live="polite">
+            <div class="amount-row"><span>Payment amount</span><span id="amt"></span></div>
+            <div class="amount-row"><span id="charge-label">Service charge</span><span id="charge"></span></div>
+            <div class="amount-row"><span>Total amount</span><span id="total"></span></div>
+          </div>
+          <p class="hint">Transactions through FPX have a service charge of RM 0.50.</p>
+        </div>
+
+        <div class="form-section">
+          <h3>Security check</h3>
+          <div class="fields">
+          <div class="field full">
+            <label for="captcha-input"><span class="label-text">Type the characters in the image</span><span class="req">Required</span></label>
+            <div class="captcha-row">
+              <canvas id="captcha" class="captcha-canvas" role="img" aria-label="CAPTCHA image"></canvas>
+              <button type="button" class="icon-btn" id="captcha-refresh" aria-label="Show a new CAPTCHA image" title="Show a new image"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></button>
+              <input id="captcha-input" class="input captcha-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" data-rules="required captcha" data-msg-required="Type the 5 characters shown in the image." aria-describedby="captcha-hint">
+            </div>
+            <p class="hint" id="captcha-hint">5 characters. Letters are changed to capitals for you.</p>
+          </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="field">
+            <label class="check-row" for="agree" data-short="Terms &amp; Conditions"><input type="checkbox" id="agree" data-rules="required" data-msg-required="Tick the box to agree to the Terms &amp; Conditions before you submit."><span>I agree with the <a href="https://epay.uum.edu.my/doc/epay_term.pdf" target="_blank" rel="noopener">Terms &amp; Conditions</a> for payment via ePay UUM (Universiti Utara Malaysia) system.</span></label>
+          </div>
+          <div class="callout callout-info mt-16">
+            <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+            <div>In the live system, <strong>Submit</strong> takes you to your bank (FPX) or the card payment page to finish paying. In this prototype, no payment is made.</div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a class="btn btn-secondary" href="confirmation.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back</a>
+          <button type="submit" class="btn btn-primary" id="submit-btn"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>Submit payment</button>
+        </div>
+      </form>
+      <aside class="card summary-card" aria-labelledby="sum-title">
+        <h2 id="sum-title"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg><span>Payment summary</span></h2>
+        <div class="summary-price" id="summary-amounts" aria-live="polite"></div>
+        <div id="summary-body"></div>
+        <p class="summary-help">Need help? <strong>Bursary Department</strong><br>+604-928 3263 · <a href="mailto:terimaan@uum.edu.my">terimaan@uum.edu.my</a></p>
+      </aside>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ePay UUM redesign prototype · Human Factors Experimental Design (STTHK3123)</span>
+      <nav aria-label="Footer">
+        <a href="https://epay.uum.edu.my/doc/epay_term.pdf" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+        <a href="service.html?s=doc&amp;t=Privacy%20Policy">Privacy Policy</a>
+        <a href="index.html?reset=1">Clear entered data</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

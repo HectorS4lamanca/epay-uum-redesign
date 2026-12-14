@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Step 1 · Payment information · ePay UUM (redesign prototype)</title>
+  <meta name="description" content="ePay UUM redesign prototype">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="step1">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="proto-banner" role="note">Research prototype for a UUM usability study (STTHK3123). No real payment is made and nothing you type leaves this browser.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ePay UUM home">
+        <span class="brand-mark" aria-hidden="true">UUM</span>
+        <span class="brand-text"><strong>ePay UUM</strong><small>Universiti Utara Malaysia Online Payment Portal</small></span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="other-payment.html">Other Payment</a>
+        <a href="check-status.html">Check Payment Status</a>
+        <a href="index.html#help">Help &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="other-payment.html">Other Payment</a></li>
+        <li aria-current="page">Step 1 of 4: Payment information</li>
+      </ol>
+    </nav>
+    <div class="page-head">
+      <h1 class="page-title">Payment form</h1>
+    </div>
+    <ol class="stepper card" aria-label="Payment steps">
+      <li class="step" data-step="1"><span class="step-dot">1</span><span class="step-label">Payment information</span><span class="step-state"></span></li>
+      <li class="step" data-step="2"><span class="step-dot">2</span><span class="step-label">Payer information</span><span class="step-state"></span></li>
+      <li class="step" data-step="3"><span class="step-dot">3</span><span class="step-label">Payment confirmation</span><span class="step-state"></span></li>
+      <li class="step" data-step="4"><span class="step-dot">4</span><span class="step-label">Payment submission</span><span class="step-state"></span></li>
+    </ol>
+    <div class="callout callout-info note-strip">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+      <div><strong>Note:</strong> Please fill in all fields, including optional ones, so your payment can be matched correctly and your receipt shows the right information.</div>
+    </div>
+    <div class="form-layout">
+      <form id="step-form" class="card form-card" novalidate>
+        <div id="error-summary" class="error-summary" tabindex="-1" role="alert" hidden></div>
+        <h2>Payment information</h2>
+        <p class="lead">Tell us what you are paying for and how much.</p>
+        <div class="form-section">
+          <div class="fields">
+          <div class="field full">
+            <span class="label"><span class="label-text">Payment category</span></span>
+            <div class="readonly-value">
+              <span><span id="cat-name"></span> <span class="cat-code-inline">(<span id="cat-code"></span>)</span></span>
+              <a href="other-payment.html">Change<span class="visually-hidden"> payment category</span></a>
+            </div>
+            <p class="hint" id="cat-tax" hidden>This category can be claimed for tax relief. You will need your address in Step 2.</p>
+          </div>
+          <div class="field">
+            <label for="pay-type"><span class="label-text">Payment type</span><span class="req">Required</span></label>
+            <select id="pay-type" class="input" data-bind="pay.type" data-rules="required" data-msg-required="Choose a payment type."></select>
+          </div>
+          <div class="field">
+            <label for="pay-for"><span class="label-text">Payment for</span><span class="opt">Optional</span></label>
+            <select id="pay-for" class="input" data-bind="pay.paymentFor" aria-describedby="pay-for-hint"></select>
+            <p class="hint" id="pay-for-hint">The fund or unit this payment goes to, if listed.</p>
+          </div>
+          <div class="field full">
+            <label for="pay-desc"><span class="label-text">Payment description</span><span class="req">Required</span></label>
+            <input id="pay-desc" class="input" type="text" maxlength="100" autocomplete="off" data-bind="pay.desc" data-rules="required" data-msg-required="Describe what this payment is for." placeholder="Briefly describe this payment" aria-describedby="pay-desc-hint">
+            <p class="hint" id="pay-desc-hint">So the Bursary can identify your payment. <span id="desc-count"></span></p>
+          </div>
+          <div class="field">
+            <label for="pay-amount"><span class="label-text">Payment amount (RM)</span><span class="req">Required</span></label>
+            <div class="input-group"><span class="addon" aria-hidden="true">RM</span><input id="pay-amount" class="input" type="text" inputmode="decimal" autocomplete="off" data-bind="pay.amount" data-rules="required amount" data-msg-required="Enter the payment amount." placeholder="0.00" aria-describedby="pay-amount-hint"></div>
+            <p class="hint" id="pay-amount-hint">Numbers only, for example 50.00.</p>
+          </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <a class="btn btn-secondary" href="other-payment.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back to categories</a>
+          <button type="submit" class="btn btn-primary">Next: Payer information<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+        </div>
+      </form>
+      <aside class="card summary-card" aria-labelledby="sum-title">
+        <h2 id="sum-title"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg><span>Payment summary</span></h2>
+        <div class="summary-price" id="summary-amounts" aria-live="polite"></div>
+        <div id="summary-body"></div>
+        <p class="summary-help">Need help? <strong>Bursary Department</strong><br>+604-928 3263 · <a href="mailto:terimaan@uum.edu.my">terimaan@uum.edu.my</a></p>
+      </aside>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ePay UUM redesign prototype · Human Factors Experimental Design (STTHK3123)</span>
+      <nav aria-label="Footer">
+        <a href="https://epay.uum.edu.my/doc/epay_term.pdf" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+        <a href="service.html?s=doc&amp;t=Privacy%20Policy">Privacy Policy</a>
+        <a href="index.html?reset=1">Clear entered data</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

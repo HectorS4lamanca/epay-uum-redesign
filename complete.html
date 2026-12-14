@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment submitted · ePay UUM (redesign prototype)</title>
+  <meta name="description" content="ePay UUM redesign prototype">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="complete">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="proto-banner" role="note">Research prototype for a UUM usability study (STTHK3123). No real payment is made and nothing you type leaves this browser.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ePay UUM home">
+        <span class="brand-mark" aria-hidden="true">UUM</span>
+        <span class="brand-text"><strong>ePay UUM</strong><small>Universiti Utara Malaysia Online Payment Portal</small></span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="other-payment.html">Other Payment</a>
+        <a href="check-status.html">Check Payment Status</a>
+        <a href="index.html#help">Help &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page container">
+    <div class="card center-card" id="complete-ok">
+      <div class="big-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-check"></use></svg></div>
+      <h1>Payment details submitted</h1>
+      <p>In the live ePay UUM, you would now go to your bank (FPX) or the card payment page to complete the payment. <strong>This prototype stops here — no money has been charged.</strong></p>
+      <div class="ref-box">
+        <div><span>Prototype reference</span><strong id="ref-no"></strong></div>
+        <div><span>Submitted</span><strong id="ref-date"></strong></div>
+        <div><span>Payment mode</span><strong id="ref-mode"></strong></div>
+      </div>
+      <section class="review-block mt-16" aria-label="Payment summary">
+        <dl class="review-list" id="complete-summary"></dl>
+      </section>
+      <div class="callout callout-info mt-16">
+        <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+        <div>After a successful payment, please recheck within 24 hours (working days) for bank clearance and statement update. You can use <a href="check-status.html?prefill=1">Check Payment Status</a> at any time.</div>
+      </div>
+      <div class="center-actions">
+        <button type="button" class="btn btn-primary" id="new-payment"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Start a new payment</button>
+        <a class="btn btn-secondary" href="check-status.html?prefill=1"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>Check payment status</a>
+        <a class="btn btn-secondary" href="index.html">Go to home page</a>
+      </div>
+    </div>
+
+    <div class="card center-card" id="complete-empty" hidden>
+      <div class="big-icon info"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-info"></use></svg></div>
+      <h1>No payment in progress</h1>
+      <p>Start from the home page to make a payment.</p>
+      <div class="center-actions"><a class="btn btn-primary" href="index.html">Go to home page</a></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ePay UUM redesign prototype · Human Factors Experimental Design (STTHK3123)</span>
+      <nav aria-label="Footer">
+        <a href="https://epay.uum.edu.my/doc/epay_term.pdf" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+        <a href="service.html?s=doc&amp;t=Privacy%20Policy">Privacy Policy</a>
+        <a href="index.html?reset=1">Clear entered data</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

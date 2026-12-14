@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · ePay UUM (redesign prototype)</title>
+  <meta name="description" content="ePay UUM redesign prototype">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="proto-banner" role="note">Research prototype for a UUM usability study (STTHK3123). No real payment is made and nothing you type leaves this browser.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ePay UUM home">
+        <span class="brand-mark" aria-hidden="true">UUM</span>
+        <span class="brand-text"><strong>ePay UUM</strong><small>Universiti Utara Malaysia Online Payment Portal</small></span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="other-payment.html">Other Payment</a>
+        <a href="check-status.html">Check Payment Status</a>
+        <a href="index.html#help">Help &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page container">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-eyebrow">Universiti Utara Malaysia · Online Payment Portal</p>
+      <h1 id="hero-title">Pay UUM online, the right way</h1>
+      <p class="hero-sub">Choose the option that describes you. Each option shows where to pay and when your payment is updated.</p>
+      <ul class="hero-points">
+        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>FPX online banking and debit / credit cards</li>
+        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>Receipt sent to your email</li>
+        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg>Check your payment status at any time</li>
+      </ul>
+    </section>
+
+    <div class="path-grid">
+      <article class="card path-card tone-blue">
+        <div class="path-head">
+          <span class="path-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-grad"></use></svg></span>
+          <div><h2>Current Student</h2><p class="path-who">Students with a matric number</p></div>
+        </div>
+        <p class="path-desc">Pay tuition fees and your student statement balance in the <strong>Student FIMS portal</strong> — by debit/credit card, FPX, bill payment or bill presentment.</p>
+        <div class="path-meta"><span class="chip chip-green"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>Updated in real time</span></div>
+        <div class="path-actions"><a class="btn btn-primary" href="service.html?s=fims">Log in to Student FIMS portal<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+      </article>
+
+      <article class="card path-card tone-teal">
+        <div class="path-head">
+          <span class="path-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-user-plus"></use></svg></span>
+          <div><h2>New Student (Local / International)</h2><p class="path-who">Newly registered students</p></div>
+        </div>
+        <p class="path-desc">Pay online now, or through your bank's bill payment service.</p>
+        <div class="path-meta"><span class="chip"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>Updated to the student portal (Financial Information) on the next working day (T+1)</span></div>
+        <div class="path-actions">
+          <a class="btn btn-primary" href="service.html?s=new-fpx"><svg class="icon" aria-hidden="true"><use href="#i-bank"></use></svg>Pay by FPX</a>
+          <a class="btn btn-secondary" href="service.html?s=new-card"><svg class="icon" aria-hidden="true"><use href="#i-card"></use></svg>Pay by debit / credit card</a>
+        </div>
+        <div class="bank-options">
+          <p>Or pay through your bank:</p>
+          <ul>
+            <li><a href="service.html?s=bank-islam">Bank Islam · Bill Presentment</a></li>
+            <li><a href="service.html?s=bank-cimb">CIMB Clicks · Bill Payment</a></li>
+            <li><a href="service.html?s=bank-maybank">Maybank2u · Bill Payment</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card path-card tone-gold">
+        <div class="path-head">
+          <span class="path-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-wallet"></use></svg></span>
+          <div><h2>Other Payment</h2><p class="path-who">Students, staff, alumni and the public</p></div>
+        </div>
+        <p class="path-desc">Wakaf, donations, fines, deposits, rental, conference fees and other UUM payments — for yourself or on behalf of someone else.</p>
+        <div class="path-meta"><span class="chip chip-gray">13 payment categories</span></div>
+        <div class="path-actions"><a class="btn btn-primary" href="other-payment.html">Choose a payment category<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+      </article>
+
+      <article class="card path-card tone-violet">
+        <div class="path-head">
+          <span class="path-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-users"></use></svg></span>
+          <div><h2>Alumni (Ex-Student)</h2><p class="path-who">Former UUM students</p></div>
+        </div>
+        <p class="path-desc">Settle an outstanding balance from your studies.</p>
+        <div class="path-actions"><a class="btn btn-primary" href="service.html?s=alumni">Debt Settlement<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+      </article>
+    </div>
+
+    <section class="card requery-strip tone-green" aria-labelledby="requery-title">
+      <span class="path-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+      <div>
+        <h2 id="requery-title">Requery Transaction</h2>
+        <p>Already paid? See your payment history and whether each payment was successful.</p>
+      </div>
+      <a class="btn btn-secondary" href="check-status.html"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>Check Payment Status</a>
+    </section>
+
+    <h2 class="section-title" id="help">Help and support</h2>
+    <div class="help-grid">
+      <section class="card help-card tone-violet" aria-labelledby="guides-title">
+        <h3 id="guides-title"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>Guides &amp; Policy</h3>
+        <ul class="link-list" id="guide-links"></ul>
+        <ul class="link-list mt-16" id="policy-links"></ul>
+      </section>
+
+      <section class="card help-card tone-teal" aria-labelledby="contact-title">
+        <h3 id="contact-title"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>Contact Us</h3>
+        <div class="contact-block">
+          <strong>Bursary Department</strong>
+          <p>Tel: +604-928 3263 / 3205 / 3234</p>
+          <p>Email: <a href="mailto:terimaan@uum.edu.my">terimaan@uum.edu.my</a></p>
+        </div>
+        <div class="contact-block">
+          <strong>UUMIT</strong>
+          <p>Tel: +604-928 6666 / 6622 / 6644</p>
+          <p>Email: <a href="mailto:itservices@uum.edu.my">itservices@uum.edu.my</a></p>
+        </div>
+        <div class="contact-block">
+          <strong>Bank Islam Malaysia Berhad</strong>
+          <p>Call centre: +603-26 900 900</p>
+        </div>
+        <div class="contact-block"><a class="btn btn-secondary" href="service.html?s=contacts">Full contact list</a></div>
+      </section>
+
+      <section class="card help-card tone-blue" aria-labelledby="banks-title">
+        <h3 id="banks-title"><svg class="icon" aria-hidden="true"><use href="#i-bank"></use></svg>Banks Supported for FPX Internet Banking</h3>
+        <p class="hint" style="margin:0 0 6px">Pay by FPX from <strong><span id="bank-count">33</span> Malaysian banks</strong>, including:</p>
+        <div class="bank-preview" id="bank-preview"></div>
+        <details class="bank-list">
+          <summary>Show all banks</summary>
+          <label class="visually-hidden" for="bank-filter">Find your bank</label>
+          <input id="bank-filter" class="input bank-filter" type="search" placeholder="Find your bank, e.g. Maybank" autocomplete="off">
+          <ul class="bank-grid" id="bank-list"></ul>
+          <p class="hint" id="bank-none" hidden>No bank matches your search.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ePay UUM redesign prototype · Human Factors Experimental Design (STTHK3123)</span>
+      <nav aria-label="Footer">
+        <a href="https://epay.uum.edu.my/doc/epay_term.pdf" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+        <a href="service.html?s=doc&amp;t=Privacy%20Policy">Privacy Policy</a>
+        <a href="index.html?reset=1">Clear entered data</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

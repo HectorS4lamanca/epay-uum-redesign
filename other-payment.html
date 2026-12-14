@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Other Payment · ePay UUM (redesign prototype)</title>
+  <meta name="description" content="ePay UUM redesign prototype">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="categories">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="proto-banner" role="note">Research prototype for a UUM usability study (STTHK3123). No real payment is made and nothing you type leaves this browser.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ePay UUM home">
+        <span class="brand-mark" aria-hidden="true">UUM</span>
+        <span class="brand-text"><strong>ePay UUM</strong><small>Universiti Utara Malaysia Online Payment Portal</small></span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="other-payment.html" aria-current="page">Other Payment</a>
+        <a href="check-status.html">Check Payment Status</a>
+        <a href="index.html#help">Help &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">Other Payment</li>
+      </ol>
+    </nav>
+    <div class="page-head">
+      <h1 class="page-title">Other Payment</h1>
+      <p class="page-sub">Choose the category that matches your payment. Next come 4 short steps: payment information, payer information, confirmation and submission.</p>
+    </div>
+
+    <div class="callout callout-warn" id="need-category" role="alert" hidden style="margin-bottom:18px">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><div>Please choose a payment category first.</div>
+    </div>
+
+    <section class="card notice-card" aria-labelledby="notice-title">
+      <h2 id="notice-title"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><span>Before you start</span></h2>
+      <ul class="notice-list">
+        <li><span class="num">1</span><span>Paying <strong>tuition fees or an outstanding balance</strong> in your student statement? Please log in to the <a href="service.html?s=fims">Student FIMS portal</a> instead.</span></li>
+        <li><span class="num">2</span><span>After a successful payment, please recheck within <strong>24 hours (working days)</strong> for bank clearance and statement update.</span></li>
+        <li><span class="num">3</span><span><strong>New student applications or payments</strong> (no matric number yet): choose Payer Type <strong>PUBLIC</strong> in Step 2.</span></li>
+      </ul>
+    </section>
+
+    <div class="search-row">
+      <div class="search-box">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <label class="visually-hidden" for="cat-search">Search payment categories</label>
+        <input id="cat-search" class="input" type="search" placeholder="Search, e.g. fine, wakaf, rental" autocomplete="off">
+      </div>
+      <span class="search-count" id="search-count" aria-live="polite">All 13 categories shown</span>
+    </div>
+
+    <fieldset>
+      <legend class="visually-hidden">Payment category</legend>
+      <div id="category-groups"></div>
+    </fieldset>
+    <p class="card no-results" id="no-results" hidden>No category matches your search. Try another word, or clear the search to see all 13 categories.</p>
+
+    <div class="action-bar">
+      <div>
+        <span class="selected-label" id="selected-label" aria-live="polite">No category selected yet</span>
+        <p class="error-msg" id="category-error" role="alert" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><span>Choose a payment category to continue.</span></p>
+      </div>
+      <button type="button" class="btn btn-primary" id="continue-btn">Continue to payment form<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ePay UUM redesign prototype · Human Factors Experimental Design (STTHK3123)</span>
+      <nav aria-label="Footer">
+        <a href="https://epay.uum.edu.my/doc/epay_term.pdf" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+        <a href="service.html?s=doc&amp;t=Privacy%20Policy">Privacy Policy</a>
+        <a href="index.html?reset=1">Clear entered data</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

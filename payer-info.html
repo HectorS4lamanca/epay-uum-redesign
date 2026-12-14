@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Step 2 · Payer information · ePay UUM (redesign prototype)</title>
+  <meta name="description" content="ePay UUM redesign prototype">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="step2">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="proto-banner" role="note">Research prototype for a UUM usability study (STTHK3123). No real payment is made and nothing you type leaves this browser.</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ePay UUM home">
+        <span class="brand-mark" aria-hidden="true">UUM</span>
+        <span class="brand-text"><strong>ePay UUM</strong><small>Universiti Utara Malaysia Online Payment Portal</small></span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="other-payment.html">Other Payment</a>
+        <a href="check-status.html">Check Payment Status</a>
+        <a href="index.html#help">Help &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="other-payment.html">Other Payment</a></li>
+        <li aria-current="page">Step 2 of 4: Payer information</li>
+      </ol>
+    </nav>
+    <div class="page-head">
+      <h1 class="page-title">Payment form</h1>
+    </div>
+    <ol class="stepper card" aria-label="Payment steps">
+      <li class="step" data-step="1"><span class="step-dot">1</span><span class="step-label">Payment information</span><span class="step-state"></span></li>
+      <li class="step" data-step="2"><span class="step-dot">2</span><span class="step-label">Payer information</span><span class="step-state"></span></li>
+      <li class="step" data-step="3"><span class="step-dot">3</span><span class="step-label">Payment confirmation</span><span class="step-state"></span></li>
+      <li class="step" data-step="4"><span class="step-dot">4</span><span class="step-label">Payment submission</span><span class="step-state"></span></li>
+    </ol>
+    <div class="callout callout-info note-strip">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+      <div><strong>Note:</strong> Please fill in all fields, including optional ones, so your payment can be matched correctly and your receipt shows the right information.</div>
+    </div>
+    <div class="form-layout">
+      <form id="step-form" class="card form-card" novalidate>
+        <div id="error-summary" class="error-summary" tabindex="-1" role="alert" hidden></div>
+        <h2>Payer information</h2>
+        <p class="lead">Tell us who is paying and, if you are paying for someone else, who the payment is for.</p>
+
+        <div class="form-section">
+          <fieldset>
+            <legend>Who are you paying for?</legend>
+            <div class="choice-cards who-cards">
+              <div class="choice">
+                <input type="radio" name="forWhom" id="who-self" value="self" data-bind="payer.forWhom" checked>
+                <label for="who-self"><span class="radio-dot"></span><span class="choice-body"><span class="choice-title">Myself</span><span class="choice-desc">The payment is for me.</span></span></label>
+              </div>
+              <div class="choice">
+                <input type="radio" name="forWhom" id="who-other" value="other" data-bind="payer.forWhom">
+                <label for="who-other"><span class="radio-dot"></span><span class="choice-body"><span class="choice-title">Someone else (third party)</span><span class="choice-desc">I am paying on behalf of another person.</span></span></label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-section">
+          <h3 id="payer-heading">Your details</h3>
+          <div class="fields">
+          <div class="field">
+            <label for="payer-type"><span class="label-text">Payer type</span><span class="req">Required</span></label>
+            <select id="payer-type" class="input" data-bind="payer.type" data-rules="required" data-msg-required="Choose a payer type." aria-describedby="payer-type-hint"></select>
+            <p class="hint" id="payer-type-hint">No matric number yet (new student)? Choose <strong>PUBLIC</strong>.</p>
+          </div>
+          <div class="field reserve" id="payer-staffno-field" hidden>
+            <label for="payer-staffno"><span class="label-text" id="payer-staffno-label">Staff/Matric No.</span><span class="req">Required</span></label>
+            <input id="payer-staffno" class="input" type="text" autocomplete="off" data-bind="payer.staffNo" data-rules="required staffno" data-msg-required="Enter the staff or matric number." placeholder="e.g. 123456">
+          </div>
+          <div class="field">
+            <label for="payer-name"><span class="label-text">Full name</span><span class="req">Required</span></label>
+            <input id="payer-name" class="input" type="text" autocomplete="name" data-bind="payer.name" data-rules="required name" data-msg-required="Enter your full name." placeholder="As shown on MyKad or passport">
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="payer-id"><span class="label-text">IC/Passport No.</span><span class="req">Required</span></label>
+              <div class="segmented" role="radiogroup" aria-label="Identity document type">
+                <input type="radio" name="payerIdType" id="payer-idtype-mykad" value="MYKAD" data-bind="payer.idType" checked><label for="payer-idtype-mykad">MyKad</label>
+                <input type="radio" name="payerIdType" id="payer-idtype-passport" value="PASSPORT" data-bind="payer.idType"><label for="payer-idtype-passport">Passport</label>
+              </div>
+            </div>
+            <input id="payer-id" class="input" type="text" autocomplete="off" spellcheck="false" data-bind="payer.id" data-idtype="payerIdType" data-rules="required idno" data-msg-required="Enter your IC or passport number." aria-describedby="payer-id-hint">
+            <p class="hint" id="payer-id-hint"></p>
+          </div>
+          <div class="field">
+            <label for="payer-email"><span class="label-text">Email address</span><span class="req">Required</span></label>
+            <input id="payer-email" class="input" type="email" autocomplete="email" spellcheck="false" data-bind="payer.email" data-rules="required email" data-msg-required="Enter your email address." placeholder="name@example.com" aria-describedby="payer-email-hint">
+            <p class="hint" id="payer-email-hint">The payment receipt will be sent to this email.</p>
+          </div>
+          <div class="field">
+            <label for="payer-phone"><span class="label-text">Phone number</span><span class="opt">Optional</span></label>
+            <input id="payer-phone" class="input" type="tel" autocomplete="tel" data-bind="payer.phone" data-rules="phone" placeholder="e.g. 0123456789">
+          </div>
+          </div>
+
+          <div class="third-party-panel" id="tp-panel" hidden>
+            <h4><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>Details of the person you are paying for</h4>
+            <p class="panel-note">Information in this section will be included in the receipt.</p>
+            <div class="fields">
+          <div class="field">
+            <label for="tp-type" data-short="Third party type"><span class="label-text">Third party type</span><span class="req">Required</span></label>
+            <select id="tp-type" class="input" data-bind="tp.type" data-rules="required" data-msg-required="Choose the third party type."></select>
+          </div>
+          <div class="field reserve" id="tp-staffno-field" hidden>
+            <label for="tp-staffno" data-short="Third party Staff/Matric No."><span class="label-text" id="tp-staffno-label">Staff/Matric No.</span><span class="req">Required</span></label>
+            <input id="tp-staffno" class="input" type="text" autocomplete="off" data-bind="tp.staffNo" data-rules="required staffno" data-msg-required="Enter the third party's staff or matric number." placeholder="e.g. 123456">
+          </div>
+          <div class="field">
+            <label for="tp-name" data-short="Third party name"><span class="label-text">Full name</span><span class="req">Required</span></label>
+            <input id="tp-name" class="input" type="text" autocomplete="off" data-bind="tp.name" data-rules="required name" data-msg-required="Enter the third party's full name." placeholder="As shown on their MyKad or passport">
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="tp-id" data-short="Third party IC/Passport No."><span class="label-text">IC/Passport No.</span><span class="req">Required</span></label>
+              <div class="segmented" role="radiogroup" aria-label="Identity document type">
+                <input type="radio" name="tpIdType" id="tp-idtype-mykad" value="MYKAD" data-bind="tp.idType" checked><label for="tp-idtype-mykad">MyKad</label>
+                <input type="radio" name="tpIdType" id="tp-idtype-passport" value="PASSPORT" data-bind="tp.idType"><label for="tp-idtype-passport">Passport</label>
+              </div>
+            </div>
+            <input id="tp-id" class="input" type="text" autocomplete="off" spellcheck="false" data-bind="tp.id" data-idtype="tpIdType" data-rules="required idno" data-msg-required="Enter their IC or passport number." aria-describedby="tp-id-hint">
+            <p class="hint" id="tp-id-hint"></p>
+          </div>
+          <div class="field">
+            <label for="tp-email" data-short="Third party email"><span class="label-text">Email address</span><span class="opt">Optional</span></label>
+            <input id="tp-email" class="input" type="email" autocomplete="off" spellcheck="false" data-bind="tp.email" data-rules="email" placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label for="tp-phone" data-short="Third party phone"><span class="label-text">Phone number</span><span class="opt">Optional</span></label>
+            <input id="tp-phone" class="input" type="tel" autocomplete="off" data-bind="tp.phone" data-rules="phone" placeholder="e.g. 0123456789">
+          </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section" id="address-section">
+          <h3>Address <span class="opt" id="address-badge">Optional</span></h3>
+          <p class="section-note">Fill in all of it, or leave all of it blank. Address line 2 is optional.</p>
+          <div class="callout callout-info mt-16" id="tax-callout" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-receipt"></use></svg>
+            <div><strong><span id="tax-cat"></span> payments can be claimed for tax relief.</strong> A tax relief claim needs the payee's name, IC/Passport No. and address. Fill in the address below, or leave it blank if you do not want to claim.</div>
+          </div>
+          <div class="fields">
+          <div class="field">
+            <label for="addr1"><span class="label-text">Address line 1</span><span class="req addr-req" hidden>Required</span></label>
+            <input id="addr1" class="input" type="text" autocomplete="address-line1" data-bind="addr.line1" data-rules="addrgroup" placeholder="House or unit no., street">
+          </div>
+          <div class="field">
+            <label for="addr2"><span class="label-text">Address line 2</span><span class="opt addr-req" hidden>Optional</span></label>
+            <input id="addr2" class="input" type="text" autocomplete="address-line2" data-bind="addr.line2" placeholder="Area or taman (if any)">
+          </div>
+          </div>
+          <div class="fields cols-4">
+          <div class="field">
+            <label for="postcode"><span class="label-text">Postcode</span><span class="req addr-req" hidden>Required</span></label>
+            <input id="postcode" class="input" type="text" inputmode="numeric" maxlength="10" autocomplete="postal-code" data-bind="addr.postcode" data-rules="addrgroup postcode" placeholder="e.g. 06010">
+          </div>
+          <div class="field">
+            <label for="city"><span class="label-text">City</span><span class="req addr-req" hidden>Required</span></label>
+            <input id="city" class="input" type="text" autocomplete="address-level2" data-bind="addr.city" data-rules="addrgroup" placeholder="e.g. Sintok">
+          </div>
+          <div class="field">
+            <label for="state"><span class="label-text">State</span><span class="req addr-req" hidden>Required</span></label>
+            <div class="combo"><input id="state" class="input combo-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="state-list" autocomplete="off" spellcheck="false" data-bind="addr.state" data-rules="addrgroup state" placeholder="Type to search"><ul class="combo-list" id="state-list" role="listbox" aria-label="States" hidden></ul></div>
+          </div>
+          <div class="field">
+            <label for="country"><span class="label-text">Country</span><span class="req addr-req" hidden>Required</span></label>
+            <div class="combo"><input id="country" class="input combo-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-list" autocomplete="off" spellcheck="false" data-bind="addr.country" data-rules="addrgroup country" placeholder="Type to search"><ul class="combo-list" id="country-list" role="listbox" aria-label="Countries" hidden></ul></div>
+          </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a class="btn btn-secondary" href="payment-info.html" id="back-btn"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back</a>
+          <button type="submit" class="btn btn-primary">Next: Review payment<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+        </div>
+      </form>
+      <aside class="card summary-card" aria-labelledby="sum-title">
+        <h2 id="sum-title"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg><span>Payment summary</span></h2>
+        <div class="summary-price" id="summary-amounts" aria-live="polite"></div>
+        <div id="summary-body"></div>
+        <p class="summary-help">Need help? <strong>Bursary Department</strong><br>+604-928 3263 · <a href="mailto:terimaan@uum.edu.my">terimaan@uum.edu.my</a></p>
+      </aside>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ePay UUM redesign prototype · Human Factors Experimental Design (STTHK3123)</span>
+      <nav aria-label="Footer">
+        <a href="https://epay.uum.edu.my/doc/epay_term.pdf" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+        <a href="service.html?s=doc&amp;t=Privacy%20Policy">Privacy Policy</a>
+        <a href="index.html?reset=1">Clear entered data</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
